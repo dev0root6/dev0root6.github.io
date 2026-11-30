@@ -71,6 +71,12 @@ section p + p{margin-top:14px}
 .talk-imgs.five{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,auto)}
 .talk-imgs.five a:first-child{grid-row:span 2}
 .talk-imgs.five a:first-child img{height:100%;aspect-ratio:auto}
+/* Four photos: tall poster on the left, a wide photo on top, two below it */
+.talk-imgs.four{grid-template-columns:repeat(3,1fr)}
+.talk-imgs.four a:first-child{grid-row:span 2}
+.talk-imgs.four a:nth-child(2){grid-column:span 2}
+.talk-imgs.four a:first-child img,.talk-imgs.four a:nth-child(2) img{height:100%;aspect-ratio:auto}
+.talk-imgs.four a:nth-child(2) img{aspect-ratio:2/1}
 
 .resume-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .btn{display:inline-block;padding:10px 18px;border:1px solid var(--text);text-decoration:none;font-size:14px;transition:background .2s,color .2s}
@@ -175,6 +181,17 @@ footer{padding:40px 0 56px;border-top:1px solid var(--border);color:var(--muted)
 
 <section id="talks">
   <h2>Talks &amp; Workshops</h2>
+
+  <div class="talk">
+    <div class="item-head"><span class="item-title">Simple, To-the-Point &ldquo;Hacking 101&rdquo; · Rajarajeswari College of Engineering</span><span class="item-meta">Nov 2026 · Full-day workshop</span></div>
+    <p class="talk-desc">Resource person for a full-day workshop by the Department of Computer Science and Design, RRCE Bengaluru. Explained the basics of cybersecurity, malware analysis and core networking concepts, along with the human attack surface, and wrapped up with a small CTF for the participants.</p>
+    <div class="talk-imgs four">
+      <a href="IMAGES/talks/rrce-poster.jpg" target="_blank" rel="noopener"><img class="poster" src="IMAGES/talks/rrce-poster.jpg" alt="Rajarajeswari College of Engineering poster for the Hacking 101 workshop" loading="lazy"></a>
+      <a href="IMAGES/talks/rrce-group.jpg" target="_blank" rel="noopener"><img src="IMAGES/talks/rrce-group.jpg" alt="Group photo with workshop participants and faculty" loading="lazy"></a>
+      <a href="IMAGES/talks/rrce-speaking.jpg" target="_blank" rel="noopener"><img src="IMAGES/talks/rrce-speaking.jpg" alt="Speaking at the lectern during the workshop" loading="lazy"></a>
+      <a href="IMAGES/talks/rrce-session.jpg" target="_blank" rel="noopener"><img src="IMAGES/talks/rrce-session.jpg" alt="Presenting The Human Attack Surface in the seminar hall" loading="lazy"></a>
+    </div>
+  </div>
 
   <div class="talk">
     <div class="item-head"><span class="item-title">Cyber Shield: Practical Learning in Cyber Security · Bangalore Institute of Technology</span><span class="item-meta">Nov 2026 · 3-day workshop</span></div>
