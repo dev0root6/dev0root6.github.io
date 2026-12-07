@@ -106,15 +106,13 @@ footer{padding:40px 0 56px;border-top:1px solid var(--border);color:var(--muted)
 
 /* Custom pointer (enabled by pointer.js on mouse devices only) */
 .has-pointer,.has-pointer *{cursor:none!important}
-.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:1000;border-radius:50%;mix-blend-mode:difference}
+.cur-dot,.cur-ring,.cur-ripple{position:fixed;left:0;top:0;pointer-events:none;z-index:1000;border-radius:50%;mix-blend-mode:difference;transition:opacity .25s}
 .cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:#fff}
-.cur-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid #fff;transition:width .25s,height .25s,margin .25s,opacity .25s}
-.cur-ring.link{width:60px;height:60px;margin:-30px 0 0 -30px}
-.cur-ring.down{width:24px;height:24px;margin:-12px 0 0 -12px}
-.cur-ripple{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border:1px solid #fff;border-radius:50%;pointer-events:none;z-index:999;mix-blend-mode:difference;animation:ripple .6s ease-out forwards}
-@keyframes ripple{to{transform:scale(7);opacity:0}}
-.ch{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
-.wd{display:inline-block;white-space:nowrap}
+.cur-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid #fff;transition:transform .16s ease-out,opacity .25s}
+.cur-out .cur-dot,.cur-out .cur-ring{opacity:0}
+.cur-ripple{width:12px;height:12px;margin:-6px 0 0 -6px;border:1px solid #fff;opacity:0}
+.cur-ripple.go{animation:ripple .6s ease-out forwards}
+@keyframes ripple{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(7)}}
 
 @media (max-width:600px){
   .wrap{margin:12px;padding:0 18px;border-radius:16px}
